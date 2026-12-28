@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Studio",
+  "description": "Digital product and agency storefront for website templates, automation kits, and setup packages powered by TensorPass AI Connect.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
