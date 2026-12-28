@@ -41,5 +41,5 @@ VITE_TENSORPASS_SITE_KEY=tpk_your_generated_site_key
 2. Framework preset: **Vite** (`npm run build`, output directory `dist`).
 3. In **Project Settings → Environment Variables**, add:
    - `VITE_TENSORPASS_SITE_KEY`: your `tpk_...` site key from `@tensorpass/aiconnect`.
-   - `VITE_MCP_URL` *(optional)*: your external MCP server URL if connecting a remote tool endpoint.
+   - `VITE_MCP_URL`: leave empty (all four MCP-style tools run directly via the in-app `ToolSource`).
 4. Redeploy. Visitors with AI Wallet or TensorPass sign-in use their live model session; all other visitors seamlessly experience the built-in tool simulator.

@@ -7,7 +7,6 @@ import {
   type ToolCall,
   type ToolSource,
 } from '@tensorpass/aiconnect';
-import { McpToolSource } from '@tensorpass/aiconnect/mcp';
 import { CATALOG_ITEMS, type CatalogCategory, type CatalogItem } from '../data/catalog';
 import { DOC_ARTICLES, type DocArticle } from '../data/docs';
 import {
@@ -29,14 +28,9 @@ export const KESTREL_SYSTEM_PROMPT = [
 ].join(' ');
 
 const rawSiteKey = import.meta.env.VITE_TENSORPASS_SITE_KEY?.trim() ?? '';
-const rawMcpUrl = import.meta.env.VITE_MCP_URL?.trim() ?? '';
 
 export const hasConfiguredSiteKey = Boolean(
   rawSiteKey && rawSiteKey !== 'tpk_your_site_key_here'
-);
-
-export const hasConfiguredMcpUrl = Boolean(
-  rawMcpUrl && !rawMcpUrl.includes('your-mcp-endpoint.example')
 );
 
 export const aiConnectClient = new AiConnect(
@@ -46,27 +40,6 @@ export const aiConnectClient = new AiConnect(
 const localToolSource = createKestrelToolSource();
 
 export function getActiveToolSource(): ToolSource {
-  if (hasConfiguredMcpUrl) {
-    const remoteMcp = new McpToolSource(rawMcpUrl, 'Kestrel Studio');
-    return {
-      async listTools(options) {
-        try {
-          const tools = await remoteMcp.listTools(options);
-          if (tools.length > 0) return tools;
-        } catch {
-          // Fall back to built-in client tool source when remote MCP is unreachable.
-        }
-        return localToolSource.listTools(options);
-      },
-      async callTool(name, args, options) {
-        try {
-          return await remoteMcp.callTool(name, args, options);
-        } catch {
-          return localToolSource.callTool(name, args, options);
-        }
-      },
-    };
-  }
   return localToolSource;
 }
 
